@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+dist/
+
+# User/IDE files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vs/
+
+# Logs
+*.log
+
+# WiX artifacts
+*.wixobj
+*.wixpdb
+*.cab
+
+# OS files
+Thumbs.db
+Desktop.ini
