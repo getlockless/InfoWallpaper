@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="InfoWallpaper" Language="1034" Version="1.0.0" Manufacturer="InfoWallpaper" UpgradeCode="676bdb0c-4a5b-4dc0-b4c9-4e775b126962">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x64" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of InfoWallpaper is already installed." />
+    <MediaTemplate />
+
+    <Feature Id="ProductFeature" Title="InfoWallpaper" Level="1">
+      <ComponentGroupRef Id="InfoWallpaperComponents" />
+    </Feature>
+
+    <UIRef Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.SourceDir)\license.rtf" />
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="InfoWallpaper" />
+      </Directory>
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="InfoWallpaperComponents" Directory="INSTALLFOLDER">
+      <Component Id="cmpOverlay" Guid="b79f9aee-17df-467f-8844-1998c8629931" Win64="yes">
+        <File Id="InfoWallpaperExe" Source="$(var.SourceDir)\InfoWallpaper.exe" KeyPath="yes" />
+        <File Id="InfoWallpaperConfig" Source="$(var.SourceDir)\InfoWallpaper.exe.config" />
+      </Component>
+
+      <Component Id="cmpService" Guid="776b6ebe-e116-4267-95bd-209be451aba6" Win64="yes">
+        <File Id="InfoWallpaperWDExe" Source="$(var.SourceDir)\InfoWallpaperWD.exe" KeyPath="yes" />
+        <File Id="InfoWallpaperWDConfig" Source="$(var.SourceDir)\InfoWallpaperWD.exe.config" />
+        <ServiceInstall Id="SvcInstall" Name="InfoWallpaperWD" DisplayName="InfoWallpaper Watchdog" Description="Keeps InfoWallpaper overlay running for logged-on users." Type="ownProcess" Start="auto" ErrorControl="normal" Account="LocalSystem" />
+        <ServiceControl Id="SvcControl" Name="InfoWallpaperWD" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

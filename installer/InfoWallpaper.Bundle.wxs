@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Bundle Name="InfoWallpaper" Version="1.0.0" Manufacturer="InfoWallpaper" UpgradeCode="c9af03d8-ff38-4db3-8769-e26a32c9b139" Compressed="yes">
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense" />
+    <WixVariable Id="WixStdbaLicenseRtf" Value="$(var.SourceDir)\license.rtf" />
+
+    <Chain>
+      <MsiPackage Id="InfoWallpaperX64" SourceFile="$(var.SourceDir)\InfoWallpaper.x64.msi" InstallCondition="VersionNT64" />
+      <MsiPackage Id="InfoWallpaperX86" SourceFile="$(var.SourceDir)\InfoWallpaper.x86.msi" InstallCondition="NOT VersionNT64" />
+    </Chain>
+  </Bundle>
+</Wix>
